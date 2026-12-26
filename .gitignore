@@ -1,0 +1,12 @@
+# Your money never goes on GitHub
+data/
+*.db
+*.db-*
+*.csv
+*.xlsx
+*.pdf
+*.log
+watchlist.json
+
+__pycache__/
+*.mcpb

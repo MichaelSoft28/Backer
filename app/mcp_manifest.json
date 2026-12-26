@@ -1,0 +1,137 @@
+{
+  "manifest_version": "0.3",
+  "name": "backer",
+  "display_name": "Backer",
+  "version": "1.1.0",
+  "description": "Lets Claude read your Backer money app (balances, Safe to spend, spending, bills, Roth IRA, radar, to-dos) and make a few small changes you approve.",
+  "long_description": "Connects Claude Desktop to **Backer**, the personal finance app on this PC. It reads Backer's own database (`data\\backer.db` in the Backer folder you pick) using Backer's own code, so the numbers match the app.\n\nNothing moves money, touches bank logins, SimpleFIN, API keys or settings, or deletes data. Everything stays on this PC. Needs Python 3.8+ (the same Python Backer uses).",
+  "author": {
+    "name": "Backer"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/server/main.py"
+      ],
+      "env": {
+        "BACKER_HOME": "${user_config.backer_folder}",
+        "BACKER_DATA_DIR": "${user_config.backer_folder}/data",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "platform_overrides": {
+        "win32": {
+          "command": "py",
+          "args": [
+            "-3",
+            "${__dirname}/server/main.py"
+          ]
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_overview",
+      "description": "Safe to spend (and per day), spendable cash, savings, credit owed, investments + retirement, net worth, this month vs last."
+    },
+    {
+      "name": "list_accounts",
+      "description": "Accounts with type, bank and balance."
+    },
+    {
+      "name": "search_transactions",
+      "description": "Find transactions by text, category, account, dates and amount."
+    },
+    {
+      "name": "spending_by_category",
+      "description": "Spending per category between two dates."
+    },
+    {
+      "name": "compare_months",
+      "description": "Compare spending per category between two months."
+    },
+    {
+      "name": "upcoming_bills",
+      "description": "Bills due in the next N days and whether they're paid."
+    },
+    {
+      "name": "expected_paychecks",
+      "description": "Paychecks expected in the next N days and income steadiness."
+    },
+    {
+      "name": "budgets_and_goals",
+      "description": "Budgets with rollover, savings goals and challenges."
+    },
+    {
+      "name": "subscriptions",
+      "description": "Detected recurring charges, yearly cost and price changes."
+    },
+    {
+      "name": "roth_ira",
+      "description": "Roth IRA value, contributions, growth and room left for the year."
+    },
+    {
+      "name": "investments",
+      "description": "Holdings, values and gains (last saved prices)."
+    },
+    {
+      "name": "radar_alerts",
+      "description": "Weird-charge radar: double charges, card tests, spikes, fees."
+    },
+    {
+      "name": "todo",
+      "description": "Backer's ready-made to-do list."
+    },
+    {
+      "name": "wishlist",
+      "description": "Cool-off wishlist and tracked prices."
+    },
+    {
+      "name": "what_if_purchase",
+      "description": "Odds of running low in the next 90 days with and without a purchase."
+    },
+    {
+      "name": "add_wishlist_item",
+      "description": "Changes Backer data: add an item to the wishlist."
+    },
+    {
+      "name": "set_transaction_category",
+      "description": "Changes Backer data: recategorize a transaction (optionally save a rule)."
+    },
+    {
+      "name": "mark_todo",
+      "description": "Changes Backer data: mark a to-do done, dismissed or snoozed."
+    }
+  ],
+  "keywords": [
+    "finance",
+    "budget",
+    "personal",
+    "backer",
+    "local"
+  ],
+  "license": "UNLICENSED",
+  "user_config": {
+    "backer_folder": {
+      "type": "directory",
+      "title": "Backer folder",
+      "description": "Your Backer folder: the one with \"Start Backer.bat\", the app folder and the data folder inside it.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.8"
+    }
+  }
+}

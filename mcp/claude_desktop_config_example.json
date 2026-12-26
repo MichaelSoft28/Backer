@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "backer": {
+      "command": "py",
+      "args": ["-3", "C:\\Users\\YOUR-NAME\\Desktop\\Backer\\app\\mcp_server.py"],
+      "env": {
+        "BACKER_DATA_DIR": "C:\\Users\\YOUR-NAME\\Desktop\\Backer\\data",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}
